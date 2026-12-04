@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="Chính sách quyền riêng tư của ứng dụng Âm lịch & Tử vi VN">
+  <title>Chính sách quyền riêng tư | Âm lịch & Tử vi VN</title>
+  <style>
+    :root {
+      --ink: #24302b;
+      --muted: #68736e;
+      --paper: #fffdf7;
+      --canvas: #f4efe3;
+      --line: #ded7c7;
+      --green: #365f4c;
+      --green-soft: #e8efe8;
+      --gold: #c6a25b;
+      --red: #9d5548;
+      --shadow: 0 18px 48px rgba(65, 58, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(198, 162, 91, 0.12), transparent 20rem),
+        linear-gradient(180deg, var(--canvas), #faf8f1);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: var(--green); }
+
+    .topbar {
+      border-bottom: 1px solid rgba(222, 215, 199, 0.75);
+      background: rgba(255, 253, 247, 0.82);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 72px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.12);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .print-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--green);
+      background: var(--paper);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 760px);
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .toc {
+      align-self: start;
+      position: sticky;
+      top: 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 253, 247, 0.72);
+    }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .toc a {
+      display: block;
+      padding: 4px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: var(--green); }
+
+    article {
+      min-width: 0;
+      border: 1px solid rgba(222, 215, 199, 0.9);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 48px 56px 38px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(232, 239, 232, 0.9), rgba(255, 253, 247, 0.2)),
+        var(--paper);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .lede {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meta span::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .content { padding: 8px 56px 56px; }
+
+    section {
+      padding-top: 34px;
+    }
+
+    section + section {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    p { margin: 0 0 14px; }
+
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li { margin: 7px 0; }
+
+    .callout {
+      margin: 20px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      background: #faf7ec;
+      color: #51584f;
+    }
+
+    .callout strong { color: var(--ink); }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .data-card {
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .data-card h3 { margin-top: 0; }
+
+    .data-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .table-wrap {
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .contact {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--green-soft);
+    }
+
+    .contact strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+      }
+
+      .toc { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .topbar-inner { padding-inline: 16px; }
+      .brand-sub { display: none; }
+      .print-button { padding-inline: 11px; }
+      .page { padding: 16px 10px 48px; }
+      article { border-radius: 18px; }
+      .hero { padding: 34px 22px 28px; }
+      .content { padding: 4px 22px 40px; }
+      h1 { font-size: 40px; }
+      h2 { font-size: 25px; }
+      .data-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .toc, .print-button, footer { display: none; }
+      .page { display: block; max-width: none; padding: 0; }
+      article { border: 0; box-shadow: none; }
+      .hero { padding: 30px 30px 24px; }
+      .content { padding: 0 30px 30px; }
+      section { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Về đầu trang">
+        <span class="brand-mark" aria-hidden="true">曆</span>
+        <span>
+          <span class="brand-name">Âm lịch &amp; Tử vi VN</span>
+          <span class="brand-sub">Chính sách quyền riêng tư</span>
+        </span>
+      </a>
+      <button class="print-button" type="button" onclick="window.print()">In trang</button>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <nav class="toc" aria-label="Mục lục">
+      <strong>Nội dung</strong>
+      <a href="#thong-tin">1. Thông tin thu thập</a>
+      <a href="#muc-dich">2. Mục đích sử dụng</a>
+      <a href="#luu-tru">3. Lưu trữ &amp; chia sẻ</a>
+      <a href="#quyen">4. Quyền của bạn</a>
+      <a href="#quang-cao">5. Quảng cáo &amp; đồng ý</a>
+      <a href="#bao-mat">6. Bảo mật &amp; thời hạn</a>
+      <a href="#tre-em">7. Trẻ em &amp; độ tuổi</a>
+      <a href="#mien-tru">8. Tuyên bố miễn trừ</a>
+      <a href="#thay-doi">9. Cập nhật chính sách</a>
+      <a href="#lien-he">10. Liên hệ</a>
+    </nav>
+
+    <article>
+      <header class="hero">
+        <p class="eyebrow">Chính sách quyền riêng tư</p>
+        <h1>Quyền riêng tư của bạn</h1>
+        <p class="lede">
+          Chính sách này giải thích cách ứng dụng <strong>Âm lịch &amp; Tử vi VN</strong>
+          thu thập, sử dụng và bảo vệ thông tin khi bạn sử dụng các tính năng xem lịch,
+          tạo hồ sơ, xem tử vi và văn khấn.
+        </p>
+        <div class="meta" aria-label="Thông tin chính sách">
+          <span>Có hiệu lực: 04/12/2026</span>
+          <span>Cập nhật gần nhất: 04/12/2026</span>
+          <span>Phiên bản: 1.0</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="thong-tin">
+          <h2>1. Thông tin chúng tôi thu thập</h2>
+          <p>
+            Ứng dụng được thiết kế để xử lý phần lớn dữ liệu cá nhân hóa ngay trên thiết bị.
+            Chúng tôi thu thập dữ liệu ở các mức sau:
+          </p>
+
+          <div class="data-grid">
+            <div class="data-card">
+              <h3>Dữ liệu bạn chủ động nhập</h3>
+              <p>Họ tên hoặc bí danh, giới tính, ngày giờ sinh, hồ sơ gia đình, địa chỉ tín chủ,
+                tên và vai vế người mất, sự kiện và ngày giỗ.</p>
+            </div>
+            <div class="data-card">
+              <h3>Dữ liệu trên thiết bị</h3>
+              <p>Hồ sơ, bản văn khấn đã sửa, ngày đã lưu và tùy chọn cài đặt được lưu trong
+                cơ sở dữ liệu trên máy để cung cấp tính năng cá nhân hóa.</p>
+            </div>
+            <div class="data-card">
+              <h3>Dữ liệu sử dụng ẩn danh</h3>
+              <p>Sự kiện tương tác và thông tin kỹ thuật từ Firebase Analytics hoặc Crashlytics,
+                ví dụ mở màn hình, bấm tính năng và loại lỗi ứng dụng.</p>
+            </div>
+            <div class="data-card">
+              <h3>Dữ liệu quảng cáo</h3>
+              <p>Google AdMob có thể xử lý Advertising ID, địa chỉ IP, dữ liệu thiết bị và
+                tương tác quảng cáo để phân phối hoặc đo lường quảng cáo.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Cam kết quan trọng:</strong> họ tên, ngày giờ sinh, địa chỉ và thông tin gia đình
+            không được gửi lên máy chủ của dự án hoặc ghi kèm trong sự kiện phân tích.
+          </div>
+
+          <h3>Dữ liệu không yêu cầu</h3>
+          <p>
+            Ứng dụng không chủ động yêu cầu danh bạ, vị trí chính xác, camera, micro,
+            danh sách ứng dụng hoặc nội dung tin nhắn. Tính năng đọc văn khấn phát âm thanh
+            mà không ghi âm.
+          </p>
+        </section>
+
+        <section id="muc-dich">
+          <h2>2. Mục đích sử dụng dữ liệu</h2>
+          <ul>
+            <li>Cá nhân hóa điểm ngày, giờ tốt, hướng may mắn, màu may mắn và lời khuyên tham khảo.</li>
+            <li>Tính âm lịch, can chi, ngày lễ, tiết khí, lá số tử vi và kết quả xem tuổi.</li>
+            <li>Tự điền thông tin vào văn khấn, quản lý ngày giỗ, sự kiện và thông báo nhắc nhở.</li>
+            <li>Cải thiện hiệu năng, phát hiện lỗi và hiểu mức độ sử dụng của các tính năng.</li>
+            <li>Hiển thị, giới hạn tần suất và đo lường quảng cáo.</li>
+            <li>Quản lý Remote Config, nội dung app và thử nghiệm tính năng khi tính năng này được bật.</li>
+          </ul>
+          <p>
+            Nội dung tử vi và phong tục chỉ mang tính tham khảo, giải trí và văn hóa.
+            Nội dung không thay thế tư vấn chuyên môn về sức khỏe, tài chính, pháp lý hay các quyết định quan trọng.
+          </p>
+        </section>
+
+        <section id="luu-tru">
+          <h2>3. Lưu trữ, sao lưu và chia sẻ dữ liệu</h2>
+          <h3>Lưu trữ trên thiết bị</h3>
+          <p>
+            Hầu hết hồ sơ cá nhân, hồ sơ gia đình, sự kiện, ngày giỗ và văn khấn được lưu
+            trong cơ sở dữ liệu cục bộ của ứng dụng. Dữ liệu này có thể bị mất nếu bạn gỡ
+            ứng dụng hoặc xóa dữ liệu ứng dụng, trừ khi đã bật tính năng sao lưu.
+          </p>
+
+          <h3>Sao lưu Google Drive</h3>
+          <p>
+            Nếu tính năng sao lưu được kích hoạt trong tương lai, bạn có thể chủ động sao lưu
+            hồ sơ, sự kiện và dữ liệu văn khấn vào tài khoản Google của mình. Việc sao lưu,
+            khôi phục và xóa bản sao lưu cũng do bạn kiểm soát trong phần Cài đặt.
+          </p>
+
+          <h3>Dịch vụ bên thứ ba</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dịch vụ</th>
+                  <th>Mục đích</th>
+                  <th>Dữ liệu có thể xử lý</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Google Firebase</td>
+                  <td>Phân tích, báo lỗi, cấu hình nội dung và thông báo</td>
+                  <td>Sự kiện ẩn danh, mã cài đặt, thông tin thiết bị và dữ liệu crash</td>
+                </tr>
+                <tr>
+                  <td>Google AdMob</td>
+                  <td>Phân phối và đo lường quảng cáo</td>
+                  <td>Advertising ID, IP, thiết bị và tương tác quảng cáo</td>
+                </tr>
+                <tr>
+                  <td>Google Drive</td>
+                  <td>Sao lưu theo lựa chọn của người dùng</td>
+                  <td>Hồ sơ, sự kiện và dữ liệu văn khấn do bạn chọn sao lưu</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Chúng tôi không bán dữ liệu cá nhân. Chúng tôi không gửi họ tên, ngày giờ sinh,
+            địa chỉ hoặc tên người mất đến dịch vụ trí tuệ nhân tạo. Khi dùng AI trong tương lai,
+            dữ liệu gửi đi sẽ được ẩn danh hóa theo đúng cam kết này.
+          </p>
+        </section>
+
+        <section id="quyen">
+          <h2>4. Quyền của bạn</h2>
+          <p>Bạn có thể thực hiện các quyền sau trong ứng dụng hoặc bằng cách liên hệ với chúng tôi:</p>
+          <ul>
+            <li>Xem, sửa hoặc xóa hồ sơ cá nhân và hồ sơ gia đình.</li>
+            <li>Xem và xóa dữ liệu sự kiện, ngày giỗ hoặc văn khấn đã lưu.</li>
+            <li>Bỏ qua bước nhập hồ sơ và tiếp tục dùng các chức năng lịch cơ bản.</li>
+            <li>Xóa toàn bộ dữ liệu ứng dụng trên thiết bị.</li>
+            <li>Quản lý quyền thông báo trong Cài đặt hoặc cài đặt hệ thống.</li>
+            <li>Quản lý sự đồng ý với quảng cáo cá nhân hóa ở khu vực áp dụng.</li>
+            <li>Yêu cầu hỗ trợ khi có câu hỏi hoặc khiếu nại về dữ liệu cá nhân.</li>
+          </ul>
+        </section>
+
+        <section id="quang-cao">
+          <h2>5. Quảng cáo và lựa chọn đồng ý</h2>
+          <p>
+            Ứng dụng có thể sử dụng Google AdMob và các mạng quảng cáo liên kết để hiển thị
+            quảng cáo biểu ngữ, interstitial hoặc rewarded. Tần suất và loại quảng cáo có thể
+            thay đổi để tuân thủ chính sách của Google và trải nghiệm người dùng.
+          </p>
+          <p>
+            Trong khu vực pháp luật yêu cầu, ứng dụng sử dụng hệ thống Google User Messaging
+            Platform để xin đồng ý quảng cáo cá nhân hóa. Bạn có thể thay đổi lựa chọn thông qua
+            phần Cài đặt quyền riêng tư của app hoặc bảng đồng ý của Google khi được hiển thị.
+          </p>
+          <p>
+            Bạn có thể xem hoặc điều chỉnh lựa chọn quảng cáo cá nhân hóa của Google tại
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+          </p>
+        </section>
+
+        <section id="bao-mat">
+          <h2>6. Bảo mật và thời hạn lưu giữ</h2>
+          <p>
+            Chúng tôi áp dụng các biện pháp hợp lý để bảo vệ dữ liệu, bao gồm lưu trữ cục bộ,
+            giới hạn dữ liệu gửi đi và không thu thập dữ liệu nhạy cảm không cần thiết.
+            Tuy nhiên, không có phương pháp truyền hoặc lưu trữ điện tử nào tuyệt đối an toàn.
+          </p>
+          <p>
+            Dữ liệu trên thiết bị được giữ cho đến khi bạn xóa dữ liệu hoặc gỡ ứng dụng.
+            Dữ liệu phân tích và crash được giữ theo chính sách lưu giữ của nhà cung cấp dịch vụ
+            tương ứng. Dữ liệu sao lưu Google Drive do tài khoản Google và tùy chọn của bạn quản lý.
+          </p>
+        </section>
+
+        <section id="tre-em">
+          <h2>7. Trẻ em và độ tuổi sử dụng</h2>
+          <p>
+            Ứng dụng không hướng đến trẻ em và không chủ đích thu thập thông tin của trẻ em.
+            Cha mẹ hoặc người giám hộ có thể dùng tính năng hồ sơ gia đình để quản lý thông tin
+            thành viên trong gia đình và nên thực hiện kiểm soát phù hợp trên thiết bị.
+          </p>
+        </section>
+
+        <section id="mien-tru">
+          <h2>8. Tuyên bố miễn trừ trách nhiệm</h2>
+          <p>
+            Kết quả lịch âm dương, tử vi, xem tuổi, ngày tốt xấu và các luận giải
+            chỉ mang tính tham khảo mang tính văn hóa và giải trí. Chúng tôi không khẳng định
+            kết quả có thể dự đoán sức khỏe, bệnh tật, tài chính, cái chết hoặc thay thế tư vấn
+            chuyên môn.
+          </p>
+          <p>
+            Bạn không nên tham gia hành động nguy hiểm hoặc gây hại chỉ dựa trên kết quả của ứng dụng.
+            Luôn tự cân nhắc và tuân thủ pháp luật, hướng dẫn y tế và chuyên môn khi cần.
+          </p>
+        </section>
+
+        <section id="thay-doi">
+          <h2>9. Cập nhật chính sách</h2>
+          <p>
+            Chúng tôi có thể cập nhật chính sách này khi thay đổi tính năng, nhà cung cấp,
+            mục đích sử dụng dữ liệu hoặc yêu cầu pháp luật. Phiên bản mới nhất luôn được
+            công bố tại trang này và, khi cần, thông báo trong ứng dụng.
+          </p>
+          <p>
+            Nếu thay đổi ảnh hưởng đáng kể đến quyền của bạn, chúng tôi sẽ cung cấp thông
+            báo rõ ràng và xin đồng ý khi luật pháp yêu cầu.
+          </p>
+        </section>
+
+        <section id="lien-he">
+          <h2>10. Liên hệ</h2>
+          <p>Nếu bạn có câu hỏi, yêu cầu xóa dữ liệu hoặc khiếu nại về quyền riêng tư, hãy liên hệ:</p>
+          <div class="contact">
+            <strong>Ứng dụng: Âm lịch &amp; Tử vi VN</strong>
+            Gói ứng dụng: <code>com.lcsoft.amlichtuvi</code><br>
+            Liên hệ trong ứng dụng: <strong>Cài đặt → Góp ý &amp; Báo lỗi</strong>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 Âm lịch &amp; Tử vi VN. Nội dung mang tính tham khảo.
+  </footer>
+</body>
+</html>
